@@ -1,0 +1,48 @@
+{
+    "licenseId": "FV8EM46DQYC5AW9",
+    "licenseeName": "menorah parapet",
+    "licenseeType": "PERSONAL",
+    "assigneeName": "",
+    "assigneeEmail": "",
+    "licenseRestriction": "",
+    "checkConcurrentUse": false,
+    "products": [
+        {
+            "code": "PCWMP",
+            "fallbackDate": "2026-09-14",
+            "paidUpTo": "2026-09-14",
+            "extended": true
+        },
+        {
+            "code": "PRR",
+            "fallbackDate": "2026-09-14",
+            "paidUpTo": "2026-09-14",
+            "extended": true
+        },
+        {
+            "code": "PDB",
+            "fallbackDate": "2026-09-14",
+            "paidUpTo": "2026-09-14",
+            "extended": true
+        },
+        {
+            "code": "PSI",
+            "fallbackDate": "2026-09-14",
+            "paidUpTo": "2026-09-14",
+            "extended": true
+        },
+        {
+            "code": "II",
+            "fallbackDate": "2026-09-14",
+            "paidUpTo": "2026-09-14",
+            "extended": false
+        }
+    ],
+    "metadata": "0220240702PSAX000005X",
+    "hash": "12345678/0-541816629",
+    "gracePeriodDays": 7,
+    "autoProlongated": false,
+    "isAutoProlongated": false,
+    "trial": false,
+    "aiAllowed": true
+}
