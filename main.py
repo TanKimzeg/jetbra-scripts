@@ -42,21 +42,31 @@ class JetBrainsLicenseGenerator:
             product["paidUpTo"] = licenseInfo.paidUpTo
 
 
-    def run(self) -> None:
-        private_bytes, public_bytes = self.cert_gen.dump_cert_and_key()
-        cert = self.cert_gen.get_my_cert()
+    def run(self, renew: bool = False) -> None:
+        if renew:
+            cert, private_bytes, public_bytes = self.cert_gen.generate_cert_and_key()
+        else:
+            cert, private_bytes, public_bytes = self.cert_gen.load_cert_and_key()
         private_key = RSA.import_key(private_bytes)
-        self.key_gen = KeyGeneration(cert,private_key)
+        self.key_gen = KeyGeneration(cert, private_key)
         my_licensePart = self._get_licensePart()
         licenseKey = self.key_gen.get_license_key(my_licensePart)
         sig_val, fake_result = self.key_gen.get_result_args()
-        result_config = self.key_gen.result_config(sig_val, fake_result)
+        power_config = self.key_gen.power_config(sig_val, fake_result)
 
         # 输出结果
+        self._ouput_results(licenseKey, power_config)
+
+    def _ouput_results(self, licenseKey: str, power_config: str) -> None:
         print("License Key:")
         print(licenseKey)
         print("\nResult Config:")
-        print(result_config)
+        print(power_config)
+        with open(f"./{self.info.productName}/my-jetbra-key.txt", "w") as f:
+            f.write(licenseKey)
+        with open(f"./{self.info.productName}/power.conf", "w") as f:
+            f.write(power_config)
+        print(f"\nLicense key and power config have been saved to ./{self.info.productName}/")
 
 
 if __name__ == "__main__":

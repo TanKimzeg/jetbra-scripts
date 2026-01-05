@@ -10,3 +10,10 @@ wheels/
 .venv
 
 *.vmoptions
+
+# Certificates and keys
+*.pem
+*-jetbra-key.txt
+
+# Power configuration files
+power.conf
